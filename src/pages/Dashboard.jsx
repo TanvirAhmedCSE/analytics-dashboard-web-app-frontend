@@ -7,7 +7,6 @@ import FilterBar from '../components/FilterBar';
 import KpiCards from '../components/KpiCards';
 import UploadForm from '../components/UploadForm';
 import { filenameFromResponse, saveBlob } from '../lib/export';
-import { exportElementToPdf, filenameFromResponse, saveBlob } from '../lib/export';
 import { describeFilters, emptyFilters, toApiFilters } from '../lib/filters';
 
 const AGGREGATIONS = ['avg', 'sum', 'min', 'max'];
