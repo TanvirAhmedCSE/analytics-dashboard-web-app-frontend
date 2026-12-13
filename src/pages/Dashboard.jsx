@@ -6,6 +6,7 @@ import DataTable from '../components/DataTable';
 import FilterBar from '../components/FilterBar';
 import KpiCards from '../components/KpiCards';
 import UploadForm from '../components/UploadForm';
+import { filenameFromResponse, saveBlob } from '../lib/export';
 import { exportElementToPdf, filenameFromResponse, saveBlob } from '../lib/export';
 import { describeFilters, emptyFilters, toApiFilters } from '../lib/filters';
 
@@ -157,6 +158,7 @@ export default function Dashboard() {
     setExporting('pdf');
     setError('');
     try {
+      const { exportElementToPdf } = await import('../lib/pdf');
       await exportElementToPdf(reportRef.current, {
         title: 'Analytics Report',
         subtitle: `${meta.name} | ${describeFilters(filters)}`,
